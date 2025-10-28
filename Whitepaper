@@ -1,0 +1,154 @@
+FreeNet Whitepaper
+
+The Sovereign, Bitcoin-Native Internet Layer
+Version 1.0
+Author: FreeNet Core Team
+Date: 2025-10-28
+
+⸻
+
+Abstract
+
+FreeNet is a permissionless, decentralized internet layer built on Bitcoin Layer 1. It unifies identity, payments, messaging, content, and governance through a modular, composable architecture. A JSON-based protocol serves as the backbone, enabling interoperability between Bitcoin, Lightning, Nostr, IPFS/Arweave, and the RGB DAO. FreeNet empowers sovereign digital identities, censorship-resistant content, and Bitcoin-native economic activity, establishing the foundation for Web5.
+
+⸻
+
+1. Introduction
+
+The current internet is centralized, fragmented, and dominated by corporate infrastructure. FreeNet replaces this model with a trustless, decentralized network that allows users to:
+	•	Own and control digital identity (.btc).
+	•	Execute scalable, low-fee payments natively via Lightning.
+	•	Host content permanently and censorship-resistant on IPFS/Arweave.
+	•	Communicate securely via Nostr messaging.
+	•	Participate in community governance and economic coordination through an RGB DAO.
+
+FreeNet is not a blockchain or token project; it leverages Bitcoin L1 as a trust anchor while enabling real-time, high-volume activity off-chain.
+
+⸻
+
+2. Network Architecture
+
+FreeNet is a layered, modular stack, each layer handling a distinct role but fully interoperable through the JSON protocol layer:
+
+Layer	Purpose
+Bitcoin L1	Anchors .btc identities, final settlement, and DAO governance.
+Lightning Network	Fast, low-fee, off-chain payments tied to .btc identities.
+IPFS / Arweave	Decentralized, persistent content storage.
+Nostr	Permissionless messaging and identity propagation.
+Mesh + Starlink	Redundant, global connectivity for offline resilience.
+RGB DAO	Governance, node incentives, and economic coordination.
+JSON Protocol Layer	Standardized messaging connecting all layers, enabling interoperability and extensibility.
+
+
+⸻
+
+2.1 JSON Protocol Layer
+
+FreeNet uses a structured JSON protocol as the backbone for all cross-layer communication. Every action—payments, messaging, content references, governance votes—is encoded as a JSON message.
+
+Example JSON Message
+
+{
+  "version": "1.0",
+  "type": "transaction|identity|content|message|governance",
+  "timestamp": "2025-10-28T12:34:56Z",
+  "sender": "btc:alice.btc",
+  "recipient": "btc:bob.btc",
+  "payload": {
+    "amount": 0.00123,
+    "currency": "BTC",
+    "message": "Payment for content access",
+    "content_hash": "QmX...ABC",
+    "signature": "3045...XYZ"
+  },
+  "meta": {
+    "layer": "lightning|nostr|ipfs|l1",
+    "channel_id": "abc123",
+    "routing": ["node1", "node2"]
+  }
+}
+
+	•	type → Identifies the message category.
+	•	payload → Core transaction, content, or governance data.
+	•	meta → Layer routing and protocol-specific metadata.
+	•	signature → Ensures integrity and authenticity.
+
+Advantages:
+	•	Composable & Interoperable: Works across all layers.
+	•	Extensible: New message types added without breaking the protocol.
+	•	Decentralized: Propagated P2P, no central server.
+	•	Verifiable: Signed and optionally encrypted.
+
+⸻
+
+3. Payments Architecture
+
+3.1 Bitcoin L1
+	•	Anchors .btc identities and final settlement of DAO actions.
+	•	Immutable record of ownership and trust-critical events.
+	•	Not used for micropayments—slow and expensive for high-volume transactions.
+
+3.2 Lightning Network
+	•	Off-chain, near-instant payments tied to .btc identities.
+	•	Enables micropayments for content, messaging, or node services.
+	•	Optional settlement back to L1 ensures finality while maintaining scalability.
+
+3.3 JSON Flow Example
+	1.	Alice pays Bob for hosting content.
+	2.	Alice’s client constructs a JSON payment message referencing Bob’s .btc Lightning endpoint.
+	3.	The message propagates via Nostr relays.
+	4.	Bob’s node verifies signature and Lightning channel, credits payment.
+	5.	Optional settlement to L1 for finality.
+
+⸻
+
+4. Identity & Governance
+	•	.btc names anchor digital identity on L1.
+	•	Governance actions, DAO votes, and rewards are encoded as JSON messages and propagated peer-to-peer.
+	•	RGB DAO aligns network contributions, node uptime, and developer work with economic incentives.
+
+⸻
+
+5. Content & Messaging
+	•	IPFS / Arweave store content permanently and distributed.
+	•	Nostr relays propagate identity updates, messages, and notifications.
+	•	All interactions are JSON-standardized, ensuring composability and verifiability.
+
+⸻
+
+6. Privacy & Security
+	•	End-to-end encryption optional for messaging and content.
+	•	Lightning routing maintains pseudonymity.
+	•	L1 anchoring ensures finality without exposing sensitive micropayments on-chain.
+	•	JSON protocol ensures message integrity, authentication, and auditability.
+
+⸻
+
+7. Economic Layer
+	•	Node incentives: Reward uptime, relays, Lightning routing, and content hosting.
+	•	Developer incentives: SDKs, apps, and protocol contributions earn recognition and rewards.
+	•	DAO governance: RGB tokens coordinate incentives, resource allocation, and network evolution.
+
+⸻
+
+8. Roadmap
+
+Phase	Timeline	Goals
+Phase 1	0–6 mo	BNS API, Lightning integration, Nostr relays, RGB DAO testnet
+Phase 2	6–12 mo	Merchant adoption, decentralized content, mesh pilot
+Phase 3	12–24 mo	Starlink backbone, hybrid mesh, developer SDKs, DAO mainnet
+Phase 4	24–36 mo	ICANN TLD bridge, global adoption, 1M+ .btc identities
+
+
+⸻
+
+9. Conclusion
+
+FreeNet is not a blockchain or speculative token project. It is a modular, Bitcoin-native, permissionless internet stack:
+	•	Scalable payments via Lightning
+	•	Sovereign identities anchored on L1
+	•	Censorship-resistant content and messaging
+	•	Governance and incentives via RGB DAO
+	•	JSON protocol unifying all layers
+
+FreeNet enables Web5—a fully decentralized, composable, and sovereign network for identity, communication, and economic activity.
