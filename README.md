@@ -39,9 +39,9 @@ Every layer is modular, enabling innovation without compromising security or tru
 ⸻
 
 Key Features
-	•	Bitcoin Name System (BNS): Human-readable .btc names anchored on-chain.
-	•	Lightning Integration: Instant micropayments tied to identities.
-	•	Decentralized Storage APIs: Content that is persistent and censorship-resistant.
+ •	Bitcoin Name System (BNS): Human-readable .btc names anchored on-chain.
+ •	Lightning Integration: Instant micropayments tied to identities.
+ •	Decentralized Storage APIs: Content that is persistent and censorship-resistant.
 	•	Nostr Messaging: Peer-to-peer, secure, and optional end-to-end encryption.
 	•	Plugin & Node Architecture: Run standalone or attach FreeNet as a plugin to existing Bitcoin/Lightning nodes.
 	•	RGB DAO: Community-led governance, node incentives, and protocol coordination—off-chain, Bitcoin-native, and composable.
